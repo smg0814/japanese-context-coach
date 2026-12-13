@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17243a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="J-Context">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>Japanese Context Coach</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brandmark">J</div>
+    <div><div class="brand">Japanese Context Coach</div><div class="subtitle">실전 일본어 코치</div></div>
+    <button class="icon-btn" id="installHint" aria-label="설치 안내">＋</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">YOUR PERSONAL JAPANESE COACH</div>
+      <h1>궁금한 일본어,<br><span>상황에 맞게</span> 익히세요.</h1>
+      <p>한국어로 편하게 질문하면 표현의 뉘앙스와 실제 사용 상황을 정리합니다.</p>
+    </section>
+
+    <nav class="tabs" aria-label="메뉴">
+      <button class="tab active" data-tab="ask">질문하기</button>
+      <button class="tab" data-tab="saved">표현 사전 <b id="savedCount">0</b></button>
+      <button class="tab" data-tab="review">복습</button>
+    </nav>
+
+    <section id="askPanel" class="panel">
+      <div class="section-head"><div><div class="kicker">ASK IN KOREAN</div><h2>무엇이 궁금하세요?</h2></div><span class="pill">한국어 OK</span></div>
+      <div class="quick-prompts">
+        <button class="quick" data-prompt="‘미친 듯이 바쁘다’를 일본어로 어떻게 말해?">미친 듯이 바쁘다</button>
+        <button class="quick" data-prompt="‘목에 가래가 낀 것 같다’를 일본어로 어떻게 표현해?">가래가 낀 것 같다</button>
+        <button class="quick" data-prompt="‘~하고 싶어 하다’의 일본어 표현과 높임말 예문을 알려줘.">~하고 싶어 하다</button>
+      </div>
+      <label class="input-label" for="question">질문 또는 한국어 표현</label>
+      <textarea id="question" rows="3" placeholder="예: 거래처에 '확인 후 다시 연락드리겠습니다'라고 정중하게 말하고 싶어."></textarea>
+      <div class="action-row"><span class="hint">표현 · 뉘앙스 · 예문 · 비즈니스 경어</span><button id="answerBtn" class="primary">표현 확인하기 <span>→</span></button></div>
+      <div id="answerArea" class="answer-area hidden"></div>
+      <div class="note"><b>안내</b> 현재 무료 MVP는 자주 쓰는 표현과 예시를 내장해 작동합니다. 자유 질문의 완전한 AI 답변은 API 연결이 필요하며, API 사용료 없이 제공되는 기능으로 오해하지 않도록 분리해 두었습니다.</div>
+    </section>
+
+    <section id="savedPanel" class="panel hidden">
+      <div class="section-head"><div><div class="kicker">MY PHRASEBOOK</div><h2>나만의 표현 사전</h2></div><span class="pill" id="savedPill">0개 저장</span></div>
+      <div id="savedList" class="stack empty">아직 저장한 표현이 없습니다.<br>질문 결과에서 ‘표현 저장’을 눌러보세요.</div>
+    </section>
+
+    <section id="reviewPanel" class="panel hidden">
+      <div class="section-head"><div><div class="kicker">DAILY PRACTICE</div><h2>표현 복습</h2></div><span class="pill">저장 표현 기반</span></div>
+      <div id="reviewCard" class="review-card">
+        <div class="kicker">오늘의 복습</div>
+        <p class="review-question">먼저 표현 사전에 표현을 저장해 주세요.</p>
+        <div id="reviewAnswer" class="review-answer hidden"></div>
+        <button id="showAnswer" class="secondary" disabled>정답 보기</button>
+        <button id="nextReview" class="text-btn" disabled>다음 표현 →</button>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>JCC</span> · 개인 학습 데이터는 현재 이 기기의 브라우저에 저장됩니다.</footer>
+
+  <dialog id="installDialog">
+    <div class="dialog-inner"><div class="kicker">ADD TO HOME SCREEN</div><h2>iPhone에 앱처럼 설치하기</h2><p>Safari로 배포된 앱 주소를 연 뒤 아래 순서로 진행하세요.</p><ol><li>하단의 <b>공유</b> 버튼을 누릅니다.</li><li><b>홈 화면에 추가</b>를 선택합니다.</li><li>추가를 누르면 아이폰 홈 화면에서 실행할 수 있습니다.</li></ol><button class="primary full" id="closeDialog">확인</button></div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
